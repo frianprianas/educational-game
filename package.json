@@ -1,0 +1,20 @@
+{
+  "name": "educational-game",
+  "version": "1.0.0",
+  "description": "A simple educational game for children to learn and have fun.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "live-server",
+    "build": "echo 'Build step not defined yet.'"
+  },
+  "keywords": [
+    "educational",
+    "game",
+    "children"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "live-server": "^1.2.1"
+  }
+}

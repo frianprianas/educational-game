@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Game edukasi interaktif untuk anak-anak belajar mengenal warna dan bentuk geometri">
+    <meta name="theme-color" content="#667eea">
+    <title>Belajar Warna dan Bentuk 🎨</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Warna & Bentuk">
+    <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-72x72.png">
+    
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>🎨 Belajar Warna dan Bentuk 🌟</h1>
+        
+        <!-- High Score Display -->
+        <div id="highscore-display" class="highscore-display">
+            🏆 Skor Tertinggi: <span id="highscore-value">Belum ada</span>
+        </div>
+        
+        <!-- Player Name Input -->
+        <div id="name-input-area">
+            <label for="player-name">Siapa namamu? </label>
+            <input type="text" id="player-name" placeholder="Masukkan nama" maxlength="15">
+        </div>
+        
+        <div id="game-info">
+            <div id="score">⭐ Skor: 0</div>
+            <div id="level">Level: 1</div>
+        </div>
+        
+        <div id="instruction">Masukkan nama dan klik tombol untuk mulai!</div>
+        
+        <div id="question-area" style="display: none;">
+            <div id="question-text"></div>
+            <div id="target-shape"></div>
+        </div>
+        
+        <div id="shapes-container"></div>
+        
+        <div id="message"></div>
+        
+        <div id="button-container">
+            <button id="start-button" class="button">🎮 Mulai Bermain</button>
+            <button id="next-button" class="button" style="display: none;">➡️ Soal Berikutnya</button>
+            <button id="restart-button" class="button restart-btn" style="display: none;">🔄 Mulai Ulang</button>
+        </div>
+    </div>
+    
+    <script src="src/app.js"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Worker terdaftar:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker gagal:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
